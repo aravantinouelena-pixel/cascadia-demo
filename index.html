@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cascadia Variable Demo</title>
+
+<style>
+@font-face {
+  font-family: "CascadiaVar";
+  src: url("CascadiaCode.ttf");
+}
+
+body {
+  margin: 0;
+  background: #111;
+  color: #D9C7FB;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: "CascadiaVar";
+}
+
+h1 {
+  font-size: 120px;
+  margin: 0;
+  font-variation-settings: "wght" 200;
+  transition: 0.1s;
+}
+
+input {
+  width: 400px;
+  margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="text">CASCADIA</h1>
+
+<input type="range" min="200" max="900" value="200" id="slider">
+
+<script>
+const slider = document.getElementById("slider");
+const text = document.getElementById("text");
+
+slider.addEventListener("input", () => {
+  text.style.fontVariationSettings = `"wght" ${slider.value}`;
+});
+</script>
+
+</body>
+</html>
